@@ -1,0 +1,10 @@
+# Что НЕ выкладывать на sariyev.com (проект деплоится целиком: outputDirectory ".")
+# Внутренние документы: КП клиентов с ценами и письма — только локально
+docs/kp
+docs/letters
+# Служебное
+node_modules
+.env*
+.git
+.claude
+deno.lock

@@ -22,3 +22,4 @@ marketing/
 Fibonacci Control/
 .fullcheck.mjs
 .vercel
+.env*.local

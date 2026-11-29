@@ -27,6 +27,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css" />
+<link rel="stylesheet" href="/hero-liquid.css?v=1">
 <style>
 /* Цвета и шрифты — как у главной sariyev.com (тёмная тема). */
 :root{
@@ -271,10 +272,20 @@ details p{padding:0 0 22px;color:var(--muted);font-size:16px;line-height:1.55}
   .brand .lm{height:26px}.brand .lt b{font-size:15px}.brand .lt small{font-size:8px;letter-spacing:.08em}
   .seg{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Первый экран — живой фон (hero-liquid.css); плашки — стекло */
+.hero.lq-hero{padding:88px 0 120px}
+.lq-hero .chips span{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border-color:rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.26);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.lq-hero .chips span.hot{background:linear-gradient(180deg,rgba(226,55,68,.26),rgba(179,29,40,.12));border-color:rgba(255,120,130,.38);border-top-color:rgba(255,190,195,.5)}
+.lq-hero .btn-ghost{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top-color:rgba(255,255,255,.26)}
+.lq-hero .pay{box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
+@media(max-width:900px){.hero.lq-hero{padding:48px 0 88px}}
 </style>
 </head>
 <body>
 <script src="/splash.js?v=3"></script>
+<script src="/hero-liquid.js?v=3" defer></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -300,8 +311,12 @@ details p{padding:0 0 22px;color:var(--muted);font-size:16px;line-height:1.55}
 
 <main>
 <!-- ====== ПЕРВЫЙ ЭКРАН ====== -->
-<section class="hero">
-  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+<section class="hero lq-hero" data-liquid-hero>
+  <div class="lq-bg" aria-hidden="true">
+    <div class="hero-live"><canvas class="hero-canvas"></canvas></div>
+    <div class="hero-lines"></div>
+    <div class="hero-grain"></div>
+  </div>
   <div class="wrap">
     <div>
       <span class="kicker rv">Работа в SITS · отдел продаж</span>

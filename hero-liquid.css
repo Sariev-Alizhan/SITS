@@ -1,0 +1,91 @@
+/* SITS · живой фон героя для внутренних страниц (автоматизация, прайс, вакансия).
+   Главная держит такие же правила инлайном (быстрый первый экран) — меняете здесь, проверьте и index.html.
+   Разметка:
+   <section class="lq-hero" data-liquid-hero>
+     <div class="lq-bg" aria-hidden="true">
+       <div class="hero-live"><canvas class="hero-canvas"></canvas></div>
+       <div class="hero-lines"></div><div class="hero-grain"></div>
+     </div>
+     …контент… (<svg class="hero-art"> — иллюстрация справа)
+   </section>
+   Сцена всегда тёмная (в обеих темах), поэтому цвета текста переопределены локально. */
+
+.lq-hero{--text:#f6f1f1;--muted:rgba(246,238,238,.72);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);
+  --red:#e23744;--bg:#120406;--card:rgba(255,255,255,.04);
+  position:relative;isolation:isolate;overflow:hidden;color:var(--text)}
+.lq-hero>.wrap{position:relative;z-index:1}
+.lq-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent);
+          mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent)}
+html[data-theme="light"] .lq-hero{border-radius:0 0 clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px);margin-bottom:24px}
+html[data-theme="light"] .lq-bg{-webkit-mask-image:none;mask-image:none}
+
+/* CSS-подложка: видна до готовности шейдера и без WebGL */
+.hero-live{position:absolute;inset:0;
+  background:
+    radial-gradient(60% 70% at 82% 16%,rgba(179,29,40,.42),transparent 62%),
+    radial-gradient(55% 60% at 64% 88%,rgba(92,15,24,.55),transparent 66%),
+    radial-gradient(90% 100% at 92% 45%,#2a1115 0%,transparent 70%),
+    linear-gradient(90deg,#0d0a0b 0%,rgba(13,10,11,0) 55%),#160709}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;
+  transition:opacity 1.6s cubic-bezier(.22,.61,.36,1)}
+.hero-canvas[data-ready]{opacity:1}
+/* Сетка 72px, к тексту слева и к краям растворяется */
+.hero-lines{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px);
+  background-size:72px 72px;background-position:center -1px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 72% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+          mask-image:radial-gradient(ellipse 62% 72% at 72% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}
+/* Зерно плёнки: feTurbulence, 7%, overlay */
+.hero-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* Иллюстрация: тонкие белые линии, один золотой акцент */
+.lq-hero .hero-art{display:block;height:auto;color:rgba(255,255,255,.62);overflow:visible;pointer-events:none}
+.hero-art *{vector-effect:non-scaling-stroke}
+.hero-art .ha-dim{opacity:.5}
+.hero-art .ha-orbit{opacity:.16}
+.hero-art .ha-tick{opacity:.35}
+.hero-art .ha-fill{fill:rgba(14,3,5,.74)}
+.hero-art .ha-flow{stroke-dasharray:3 7;opacity:.75;animation:haFlow 2.4s linear infinite}
+@keyframes haFlow{to{stroke-dashoffset:-20}}
+.hero-art .ha-g{opacity:0;animation:haIn 1.2s cubic-bezier(.22,.61,.36,1) forwards}
+.hero-art .ha-1{animation-delay:.35s}
+.hero-art .ha-2{animation-delay:.6s}
+.hero-art .ha-3{animation-delay:.8s}
+@keyframes haIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-art .ha-gold{color:#e3b866;opacity:0;animation:haIn 1s cubic-bezier(.22,.61,.36,1) 1.25s forwards}
+.hero-art .ha-gold .ha-dot{fill:#e3b866;stroke:none;filter:drop-shadow(0 0 6px rgba(227,184,102,.85))}
+.hero-art .ha-pulse{transform-box:fill-box;transform-origin:center;animation:haPulse 2.8s cubic-bezier(.22,.61,.36,1) 2s infinite}
+@keyframes haPulse{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+
+/* Плашки-стекло: размытие, светлая кромка сверху */
+.lq-glass{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.08)!important;border-top-color:rgba(255,255,255,.24)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -30px rgba(0,0,0,.8)!important}
+
+/* Шапка героя внутренних страниц: текст слева, иллюстрация справа */
+.lq-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.lq-head .hero-art{width:100%;max-width:480px;justify-self:end}
+.lq-head .desc{color:var(--muted);font-size:17px;line-height:1.55;max-width:520px;margin-top:22px}
+@media(max-width:900px){
+  .lq-head{grid-template-columns:minmax(0,1fr)}
+  .lq-head .hero-art{display:none}
+  .hero-lines{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 70% 40%,#000,transparent 80%);
+              mask-image:radial-gradient(ellipse 90% 60% at 70% 40%,#000,transparent 80%)}
+}
+@media(max-width:760px){
+  .lq-bg{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 100px),transparent);
+                 mask-image:linear-gradient(180deg,#000 calc(100% - 100px),transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-canvas{transition:none}
+  .hero-art .ha-g,.hero-art .ha-gold{animation:none;opacity:1}
+  .hero-art .ha-flow,.hero-art .ha-pulse{animation:none}
+  .hero-art .ha-pulse{opacity:.5}
+}
+
+/* Светлая тема: пока под меню тёмный герой — плашка меню плотнее (класс ставит hero-liquid.js) */
+html[data-theme="light"] .nav.on-hero .wrap{background:rgba(255,255,255,.86)}

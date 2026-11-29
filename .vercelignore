@@ -2,6 +2,7 @@
 # Внутренние документы: КП клиентов с ценами и письма — только локально
 docs/kp
 docs/letters
+docs/reports
 # Служебное
 node_modules
 .env*

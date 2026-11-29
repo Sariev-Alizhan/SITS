@@ -622,39 +622,22 @@ main, footer{position:relative;z-index:1}
 .d-tr{right:2%;top:6%}
 .d-bl{left:1%;bottom:6%}
 .d-br{right:1%;bottom:4%}
-/* HERO робо-руки */
-.hero-arm{position:absolute}
-.hero-arm img{display:block;height:auto;
-  filter:drop-shadow(0 34px 70px rgba(0,0,0,.6)) drop-shadow(0 0 46px var(--fx-glow-1))}
-.arm-r{right:-30px;bottom:56px;width:min(42vw,510px);animation:armInR 1.4s var(--ease) .2s both}
-.arm-r img{width:100%}
-.arm-r .deco3d-in{animation:floatY 10s ease-in-out infinite}
-.arm-l{left:-90px;top:2%;width:min(30vw,360px);opacity:.5;animation:armInL 1.4s var(--ease) .35s both}
-.arm-l img{width:100%}
-.arm-l .deco3d-in{animation:floatY 12s ease-in-out infinite .4s}
-@keyframes armInR{from{opacity:0;transform:translateX(80px) rotate(6deg)}to{opacity:var(--arm-op,1);transform:none}}
-@keyframes armInL{from{opacity:0;transform:translateX(-70px) rotate(-6deg)}to{opacity:.5;transform:none}}
 /* Планшеты/телефоны на мобиле — мельче и слабее, чтобы не мешать тексту */
 @media(max-width:900px){
-  .arm-r{width:min(64vw,320px);right:-30px;bottom:24px;--arm-op:.55}
-  .arm-l{display:none}
   .deco3d img{width:var(--wm,180px)}
 }
 @media(max-width:560px){
-  .arm-r{--arm-op:.32;width:min(62vw,250px);right:-56px;bottom:0}
   .deco3d{--op:.28!important}
   .deco3d img{width:var(--wm,140px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .deco3d,.hero-arm{animation:none!important;opacity:var(--op,.5)}
-  .arm-l{opacity:.4}
+  .deco3d{animation:none!important;opacity:var(--op,.5)}
   .deco3d-in{animation:none!important}
 }
 /* Светлая тема: объекты заметнее (выше непрозрачность) + только мягкая нейтральная тень — чётко, без цветной дымки и краёв */
 @keyframes decoFadeLight{to{opacity:.66}}
 html[data-theme="light"] .deco3d{animation:decoFadeLight 1.3s var(--ease) .15s forwards}
 html[data-theme="light"] .deco3d img{filter:drop-shadow(0 16px 30px rgba(20,12,13,.16))}
-html[data-theme="light"] .hero-arm img{filter:drop-shadow(0 20px 38px rgba(20,12,13,.18))}
 
 /* === Portfolio 3D tilt + cursor glow === */
 .pf-bento{perspective:800px}
@@ -800,6 +783,100 @@ h1.hero-title{font-family:var(--font-display);font-weight:600;line-height:1.04;l
 .hero-meta .m:last-child{margin-right:0;padding-right:0}
 .hero-meta .mv{font-family:var(--font-display);font-weight:500;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1}
 .hero-meta .ml{font-size:13px;color:var(--muted);margin-top:9px}
+
+/* ============ HERO · живой фон ============
+   Сцена героя всегда тёмная (в обеих темах): WebGL-жидкость + сетка 72px + зерно + линейная иллюстрация.
+   Цвета текста и линий переопределены локально, чтобы светлая тема не давала тёмный текст на тёмном. */
+.hero{--text:#f6f1f1;--muted:rgba(246,238,238,.7);--line-2:rgba(255,255,255,.16);--red:#e23744;--bg:#120406;
+  color:var(--text);isolation:isolate;overflow:hidden;min-height:min(100svh,940px);display:flex;align-items:center}
+.hero .hero-deco{z-index:0}
+/* CSS-подложка: видна до готовности шейдера и без WebGL */
+.hero-live{position:absolute;inset:0;
+  background:
+    radial-gradient(60% 70% at 82% 16%,rgba(179,29,40,.42),transparent 62%),
+    radial-gradient(55% 60% at 64% 88%,rgba(92,15,24,.55),transparent 66%),
+    radial-gradient(90% 100% at 92% 45%,#2a1115 0%,transparent 70%),
+    linear-gradient(90deg,#0d0a0b 0%,rgba(13,10,11,0) 55%),#160709}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;
+  transition:opacity 1.6s var(--ease)}
+.hero-canvas[data-ready]{opacity:1}
+/* Сетка 72px, к левому краю (под текстом) и к краям растворяется */
+.hero-lines{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px);
+  background-size:72px 72px;background-position:center -1px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 72% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+          mask-image:radial-gradient(ellipse 62% 72% at 72% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}
+/* Зерно плёнки: feTurbulence, 7%, overlay */
+.hero-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* Нижний край: в тёмной теме фон героя растворяется в фоне страницы (маска, без шва), в светлой — скруглённый срез */
+.hero .hero-deco{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent);
+                        mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent)}
+html[data-theme="light"] .hero{border-radius:0 0 clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px)}
+html[data-theme="light"] .hero .hero-deco{-webkit-mask-image:none;mask-image:none}
+html[data-theme="light"] .nav.on-hero .wrap{background:rgba(255,255,255,.86)}
+html[data-theme="light"] .hero{margin-bottom:24px}
+
+/* Иллюстрация справа: тонкие белые линии, один золотой акцент */
+.hero-art{position:absolute;top:50%;right:max(20px,calc((100% - var(--maxw)) / 2 - 10px));
+  width:min(41vw,540px);height:auto;transform:translateY(-53%);color:rgba(255,255,255,.62);overflow:visible}
+.hero-art *{vector-effect:non-scaling-stroke}
+.hero-art .ha-dim{opacity:.5}
+.hero-art .ha-orbit{opacity:.16}
+.hero-art .ha-tick{opacity:.35}
+.hero-art .ha-phone{fill:rgba(14,3,5,.74)}
+.hero-art .ha-flow{stroke-dasharray:3 7;opacity:.75;animation:haFlow 2.4s linear infinite}
+@keyframes haFlow{to{stroke-dashoffset:-20}}
+.hero-art .ha-g{opacity:0;animation:haIn 1.2s var(--ease) forwards}
+.hero-art .ha-1{animation-delay:.35s}
+.hero-art .ha-2{animation-delay:.6s}
+.hero-art .ha-3{animation-delay:.8s}
+@keyframes haIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-art .ha-gold{color:#e3b866;opacity:0;animation:haIn 1s var(--ease) 1.25s forwards}
+.hero-art .ha-gold circle:last-child{fill:#e3b866;stroke:none;filter:drop-shadow(0 0 6px rgba(227,184,102,.85))}
+.hero-art .ha-pulse{transform-box:fill-box;transform-origin:center;animation:haPulse 2.8s var(--ease) 2s infinite}
+@keyframes haPulse{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+
+/* Плашки-стекло: размытие, светлая кромка сверху */
+.hero .kicker{display:inline-flex;padding:8px 16px 8px 12px;border-radius:100px;color:rgba(246,238,238,.78);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-top-color:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hero .kicker .ln{width:22px;background:var(--red)}
+.hero .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:14px;padding-top:0}
+.hero .hero-meta .m{margin:0;padding:18px 26px 17px;border-radius:var(--r-md);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -30px rgba(0,0,0,.8)}
+.hero .hero-meta .m::after{display:none}
+.hero .hero-meta .mv{text-shadow:none}
+
+@media(max-width:1180px){.hero-art{width:min(38vw,460px);opacity:.75}}
+@media(max-width:1080px) and (min-width:761px){
+  .hero .hero-meta{display:flex;flex-wrap:wrap}
+  .hero .hero-meta .mv{white-space:nowrap}
+}
+@media(max-width:900px){
+  .hero-art{width:min(70vw,420px);right:-12%;top:auto;bottom:4%;transform:none;opacity:.28}
+  .hero-lines{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 70% 70%,#000,transparent 80%);
+              mask-image:radial-gradient(ellipse 90% 60% at 70% 70%,#000,transparent 80%)}
+}
+@media(max-width:760px){
+  .hero{min-height:0;display:block}
+  .hero .hero-meta{display:flex;flex-direction:column;gap:10px}
+  .hero .hero-meta .m,.hero .hero-meta .m:not(:last-child){padding:14px 16px;border-radius:var(--r-sm)}
+  .hero .kicker{font-size:11px;letter-spacing:.12em}
+  .hero-art{display:none}
+  .hero .hero-deco{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 100px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 100px),transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-canvas{transition:none}
+  .hero-art .ha-g,.hero-art .ha-gold{animation:none;opacity:1}
+  .hero-art .ha-flow,.hero-art .ha-pulse{animation:none}
+  .hero-art .ha-pulse{opacity:.5}
+}
 
 /* ============ SECTION ============ */
 .section{padding:128px 0;position:relative}
@@ -1652,7 +1729,8 @@ a.tc-prj:hover{transform:translateY(-3px);border-color:var(--red)}
 </style>
 </head>
 <body>
-<script src="/splash.js?v=3"></script>
+<script src="/splash.js?v=4"></script>
+<script src="/hero-liquid.js?v=3" defer></script>
 
 <!-- Skip link для клавиатурной навигации (WCAG 2.4.1) -->
 <a href="#main" class="skip-link" data-i18n="a11y.skipToContent">Перейти к содержимому</a>
@@ -1695,12 +1773,10 @@ a.tc-prj:hover{transform:translateY(-3px);border-color:var(--red)}
     <a href="#hero" class="logo" aria-label="SITS — Sariyev IT Solutions"><svg class="logo-mark" viewBox="-6 -6 352 428" aria-hidden="true"><path d="M170 0 333 113 290 180 252 155 270 125 170 57 42 144 215 270 178 297 0 171 1 115Z M170 416 7 303 50 236 88 261 70 291 170 359 298 272 125 146 162 119 340 245 339 301Z"/></svg><span class="logo-txt"><b>SITS</b><small>Sariyev IT Solutions</small></span></a>
     <div class="nav-links">
       <a href="#services" data-i18n="nav.services">Услуги</a>
-      <a href="#process" data-i18n="nav.process">Как работаем</a>
       <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
       <a href="/price" data-i18n="nav.pricing">Прайс</a>
       <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
       <a href="#about" data-i18n="nav.about">О нас</a>
-      <a href="#contact" data-i18n="nav.contact">Контакты</a>
     </div>
     <div class="nav-actions">
       <button class="cmdk-hint" id="cmdkHint" type="button" aria-label="Open command palette (⌘K)" data-i18n-aria-label="cmdk.open">
@@ -1724,10 +1800,9 @@ a.tc-prj:hover{transform:translateY(-3px);border-color:var(--red)}
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services" data-i18n="nav.services">Услуги</a>
-  <a href="#process" data-i18n="nav.process">Как работаем</a>
   <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
   <a href="/price" data-i18n="nav.pricing">Прайс</a>
-      <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
+  <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
   <a href="#about" data-i18n="nav.about">О нас</a>
   <a href="#contact" data-i18n="nav.contact">Контакты</a>
   <div class="mm-soc">
@@ -1748,8 +1823,53 @@ a.tc-prj:hover{transform:translateY(-3px);border-color:var(--red)}
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="hero-deco" aria-hidden="true">
-    <div class="hero-arm arm-l"><div class="deco3d-in"><img src="/brand/3d/robo-arm-left.webp" alt="" width="1120" height="1500"></div></div>
-    <div class="hero-arm arm-r"><div class="deco3d-in"><img src="/brand/3d/robo-arm-right.webp" alt="" width="1120" height="1500"></div></div>
+    <div class="hero-live"><canvas class="hero-canvas"></canvas></div>
+    <div class="hero-lines"></div>
+    <div class="hero-grain"></div>
+    <svg class="hero-art" viewBox="0 0 560 520" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <circle class="ha-orbit" cx="290" cy="270" r="238" stroke-dasharray="2 7"/>
+      <path class="ha-tick" d="M14 34h14M21 27v14M532 486h14M539 479v14"/>
+      <g class="ha-g ha-1">
+        <rect x="30" y="70" width="370" height="250" rx="14"/>
+        <path d="M30 102h370"/>
+        <circle cx="52" cy="86" r="3.6"/><circle cx="66" cy="86" r="3.6"/><circle cx="80" cy="86" r="3.6"/>
+        <rect x="112" y="79" width="176" height="14" rx="7" class="ha-dim"/>
+        <rect x="54" y="126" width="152" height="12" rx="6"/>
+        <rect x="54" y="148" width="118" height="7" rx="3.5" class="ha-dim"/>
+        <rect x="54" y="162" width="96" height="7" rx="3.5" class="ha-dim"/>
+        <rect x="54" y="182" width="66" height="22" rx="11"/>
+        <rect x="232" y="122" width="146" height="92" rx="9"/>
+        <path d="M240 204l30-34 22 22 16-13 62 25" class="ha-dim"/>
+        <circle cx="352" cy="146" r="8" class="ha-dim"/>
+        <rect x="54" y="232" width="124" height="64" rx="9" class="ha-dim"/>
+        <rect x="190" y="232" width="124" height="64" rx="9" class="ha-dim"/>
+      </g>
+      <g class="ha-g ha-2">
+        <path class="ha-flow" d="M116 320c0 44-26 46-26 82"/>
+        <path class="ha-flow" d="M108 420c40 0 58 50 88 50"/>
+        <path class="ha-flow" d="M224 470c58 0 70-52 116-52"/>
+        <circle cx="90" cy="420" r="18"/>
+        <path d="M82 414h16M82 420h11M82 426h14" class="ha-dim"/>
+        <circle cx="210" cy="470" r="14"/>
+        <path d="M204 470l4 4 8-8" class="ha-dim"/>
+      </g>
+      <g class="ha-g ha-3">
+        <rect class="ha-phone" x="340" y="196" width="150" height="284" rx="26"/>
+        <rect x="392" y="208" width="46" height="8" rx="4" class="ha-dim"/>
+        <circle cx="368" cy="246" r="11"/>
+        <rect x="386" y="240" width="62" height="6" rx="3" class="ha-dim"/>
+        <rect x="386" y="251" width="40" height="5" rx="2.5" class="ha-dim"/>
+        <rect x="356" y="272" width="118" height="80" rx="10" class="ha-dim"/>
+        <path d="M364 338l22-17 20 9 22-28 22 9 16-22"/>
+        <rect x="356" y="366" width="54" height="40" rx="8" class="ha-dim"/>
+        <rect x="420" y="366" width="54" height="40" rx="8" class="ha-dim"/>
+        <rect x="356" y="436" width="118" height="26" rx="13"/>
+      </g>
+      <g class="ha-gold">
+        <circle class="ha-pulse" cx="466" cy="289" r="11"/>
+        <circle cx="466" cy="289" r="4.2"/>
+      </g>
+    </svg>
   </div>
   <div class="wrap">
     <div class="kicker"><span class="ln"></span><span data-i18n="hero.kicker">Sariyev IT Solutions — IT-студия полного цикла</span></div>

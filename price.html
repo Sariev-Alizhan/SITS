@@ -162,6 +162,7 @@
 <link rel="preload" href="/fonts/unbounded-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/hero-liquid.css?v=1">
 <style>
 /* ============ FONTS (self-hosted) ============ */
 /* cyrillic-ext */
@@ -1354,10 +1355,20 @@ h1,h2,h3,h4{overflow-wrap:break-word}
 @media(max-width:480px){h1,h2{hyphens:auto;-webkit-hyphens:auto}}
 p,li{overflow-wrap:break-word}
 @media(max-width:400px){.fibo-lead{hyphens:auto;-webkit-hyphens:auto}}
+
+/* Герой «Прайс» — живой фон (hero-liquid.css) */
+.price-hero{padding:calc(var(--nav-h, 88px) + 56px) 0 96px}
+.price-hero .lq-head{display:grid;margin-bottom:0}
+.price-hero .lq-head .left{max-width:none}
+.price-hero .lq-head .hero-art{max-width:460px}
+.price-hero .lq-head .desc{max-width:480px}
+.section.price-main{padding-top:40px}
+@media(max-width:760px){.price-hero{padding:calc(var(--nav-h, 64px) + 32px) 0 64px}.section.price-main{padding-top:28px}}
 </style>
 </head>
 <body>
 <script src="/splash.js?v=3"></script>
+<script src="/hero-liquid.js?v=3" defer></script>
 
 <!-- Skip link для клавиатурной навигации (WCAG 2.4.1) -->
 <a href="#main" class="skip-link" data-i18n="a11y.skipToContent">Перейти к содержимому</a>
@@ -1400,12 +1411,10 @@ p,li{overflow-wrap:break-word}
     <a href="/" class="logo" aria-label="SITS — Sariyev IT Solutions"><svg class="logo-mark" viewBox="-6 -6 352 428" aria-hidden="true"><path d="M170 0 333 113 290 180 252 155 270 125 170 57 42 144 215 270 178 297 0 171 1 115Z M170 416 7 303 50 236 88 261 70 291 170 359 298 272 125 146 162 119 340 245 339 301Z"/></svg><span class="logo-txt"><b>SITS</b><small>Sariyev IT Solutions</small></span></a>
     <div class="nav-links">
       <a href="/#services" data-i18n="nav.services">Услуги</a>
-      <a href="/#process" data-i18n="nav.process">Как работаем</a>
       <a href="/#portfolio" data-i18n="nav.portfolio">Портфолио</a>
       <a href="#pricing" data-i18n="nav.pricing">Прайс</a>
       <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
       <a href="/#about" data-i18n="nav.about">О нас</a>
-      <a href="/#contact" data-i18n="nav.contact">Контакты</a>
     </div>
     <div class="nav-actions">
       <button class="cmdk-hint" id="cmdkHint" type="button" aria-label="Open command palette (⌘K)" data-i18n-aria-label="cmdk.open">
@@ -1429,10 +1438,9 @@ p,li{overflow-wrap:break-word}
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="/#services" data-i18n="nav.services">Услуги</a>
-  <a href="/#process" data-i18n="nav.process">Как работаем</a>
   <a href="/#portfolio" data-i18n="nav.portfolio">Портфолио</a>
   <a href="#pricing" data-i18n="nav.pricing">Прайс</a>
-      <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
+  <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
   <a href="/#about" data-i18n="nav.about">О нас</a>
   <a href="/#contact" data-i18n="nav.contact">Контакты</a>
   <div class="mm-soc">
@@ -1451,16 +1459,66 @@ p,li{overflow-wrap:break-word}
 
 <main id="main" tabindex="-1">
 <!-- ============ PRICING ============ -->
-<section class="section" id="pricing">
+<section class="lq-hero price-hero" data-liquid-hero>
+  <div class="lq-bg" aria-hidden="true">
+    <div class="hero-live"><canvas class="hero-canvas"></canvas></div>
+    <div class="hero-lines"></div>
+    <div class="hero-grain"></div>
+  </div>
   <div class="wrap">
-    <div class="sec-head reveal in">
+    <div class="sec-head lq-head reveal in">
       <div class="left">
         <div class="sec-tag"><i></i><span data-i18n="pricing.tag">Прайс</span></div>
         <h1 data-i18n="pricing.h2">Пакеты и цены</h1>
+        <p class="desc" data-i18n="pricing.desc">Фиксированные цены и новейшие технологии — AI на движке SITS AI. Каждый пакет под ключ: от идеи до запуска.</p>
       </div>
-      <p class="desc" data-i18n="pricing.desc">Фиксированные цены и новейшие технологии — AI на движке SITS AI. Каждый пакет под ключ: от идеи до запуска.</p>
+      <svg class="hero-art" viewBox="0 0 520 400" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle class="ha-orbit" cx="262" cy="206" r="190" stroke-dasharray="2 7"/>
+        <path class="ha-tick" d="M8 20h14M15 13v14M498 382h14M505 375v14"/>
+        <g class="ha-g ha-1">
+          <rect class="ha-fill" x="20" y="30" width="480" height="340" rx="16"/>
+          <path d="M20 62h480"/>
+          <circle cx="42" cy="46" r="3.6"/><circle cx="56" cy="46" r="3.6"/><circle cx="70" cy="46" r="3.6"/>
+          <rect x="170" y="39" width="180" height="14" rx="7" class="ha-dim"/>
+          <rect x="196" y="84" width="128" height="10" rx="5"/>
+          <rect x="224" y="102" width="72" height="18" rx="9" class="ha-dim"/>
+        </g>
+        <g class="ha-g ha-2">
+          <rect x="44" y="176" width="134" height="170" rx="12"/>
+          <rect x="62" y="194" width="58" height="8" rx="4" class="ha-dim"/>
+          <rect x="62" y="212" width="80" height="14" rx="7"/>
+          <path d="M64 246l4 4 7-7M64 266l4 4 7-7M64 286l4 4 7-7" class="ha-dim"/>
+          <path d="M84 248h62M84 268h50M84 288h56" class="ha-dim"/>
+          <rect x="62" y="310" width="98" height="22" rx="11" class="ha-dim"/>
+          <rect x="342" y="176" width="134" height="170" rx="12"/>
+          <rect x="360" y="194" width="58" height="8" rx="4" class="ha-dim"/>
+          <rect x="360" y="212" width="80" height="14" rx="7"/>
+          <path d="M362 246l4 4 7-7M362 266l4 4 7-7M362 286l4 4 7-7" class="ha-dim"/>
+          <path d="M382 248h62M382 268h44M382 288h58" class="ha-dim"/>
+          <rect x="360" y="310" width="98" height="22" rx="11" class="ha-dim"/>
+        </g>
+        <g class="ha-g ha-3">
+          <rect class="ha-fill" x="190" y="146" width="140" height="210" rx="14"/>
+          <rect x="190" y="146" width="140" height="210" rx="14"/>
+          <rect x="208" y="166" width="62" height="8" rx="4" class="ha-dim"/>
+          <rect x="208" y="186" width="96" height="18" rx="9"/>
+          <path d="M210 226l4 4 7-7M210 248l4 4 7-7M210 270l4 4 7-7M210 292l4 4 7-7"/>
+          <path d="M230 228h70M230 250h56M230 272h64M230 294h48" class="ha-dim"/>
+          <rect x="208" y="318" width="104" height="24" rx="12"/>
+          <path class="ha-flow" d="M330 330c34 0 52 30 92 30"/>
+          <path d="M402 352l10 22 4-9 9-4Z" class="ha-dim"/>
+        </g>
+        <g class="ha-gold">
+          <circle class="ha-pulse" cx="314" cy="160" r="10"/>
+          <circle class="ha-dot" cx="314" cy="160" r="4"/>
+        </g>
+      </svg>
     </div>
+  </div>
+</section>
 
+<section class="section price-main" id="pricing">
+  <div class="wrap">
     <div class="promo-pill reveal in"><i aria-hidden="true"></i><span data-i18n="pricing.promo">Фиксированные цены — прозрачно и по договору. Следите за акциями в нашем Instagram.</span></div>
 
     <h2 class="sr-only" data-i18n="pricing.packH">Пакеты сайтов</h2>

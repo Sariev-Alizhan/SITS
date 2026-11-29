@@ -162,6 +162,7 @@
 <link rel="preload" href="/fonts/unbounded-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/hero-liquid.css?v=1">
 <style>
 /* ============ FONTS (self-hosted) ============ */
 /* cyrillic-ext */
@@ -1480,11 +1481,20 @@ html[data-theme="dark"] .auto{--gold:#D2A24C;--gold-lit:#EFC97E;--gold-soft:rgba
   .auto .section{padding:64px 0}
   .a-hero{padding-top:120px}
 }
+
+/* Герой «Автоматизация» — живой фон (hero-liquid.css) */
+.auto .lq-hero{--gold:#D2A24C;--gold-lit:#EFC97E;--gold-soft:rgba(210,162,76,.14);padding-top:calc(var(--nav-h, 76px) + 64px)}
+.lq-hero .lq-head{display:grid;margin-bottom:56px}
+.lq-hero .lq-head .desc{max-width:520px}
+.lq-hero .sys3 .c h3{color:var(--text)}
+.lq-hero .sys3 .c p{color:var(--muted)}
+@media(max-width:760px){.auto .lq-hero{padding-top:calc(var(--nav-h, 64px) + 36px)}.lq-hero .lq-head{margin-bottom:36px}}
 </style>
 </head>
 
 <body>
 <script src="/splash.js?v=3"></script>
+<script src="/hero-liquid.js?v=3" defer></script>
 
 <!-- Skip link для клавиатурной навигации (WCAG 2.4.1) -->
 <a href="#main" class="skip-link" data-i18n="a11y.skipToContent">Перейти к содержимому</a>
@@ -1527,12 +1537,10 @@ html[data-theme="dark"] .auto{--gold:#D2A24C;--gold-lit:#EFC97E;--gold-soft:rgba
     <a href="/" class="logo" aria-label="SITS — Sariyev IT Solutions"><svg class="logo-mark" viewBox="-6 -6 352 428" aria-hidden="true"><path d="M170 0 333 113 290 180 252 155 270 125 170 57 42 144 215 270 178 297 0 171 1 115Z M170 416 7 303 50 236 88 261 70 291 170 359 298 272 125 146 162 119 340 245 339 301Z"/></svg><span class="logo-txt"><b>SITS</b><small>Sariyev IT Solutions</small></span></a>
     <div class="nav-links">
       <a href="/#services" data-i18n="nav.services">Услуги</a>
-      <a href="/#process" data-i18n="nav.process">Как работаем</a>
       <a href="/#portfolio" data-i18n="nav.portfolio">Портфолио</a>
       <a href="/price" data-i18n="nav.pricing">Прайс</a>
       <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
       <a href="/#about" data-i18n="nav.about">О нас</a>
-      <a href="/#contact" data-i18n="nav.contact">Контакты</a>
     </div>
     <div class="nav-actions">
       <button class="cmdk-hint" id="cmdkHint" type="button" aria-label="Open command palette (⌘K)" data-i18n-aria-label="cmdk.open">
@@ -1556,10 +1564,9 @@ html[data-theme="dark"] .auto{--gold:#D2A24C;--gold-lit:#EFC97E;--gold-soft:rgba
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="/#services" data-i18n="nav.services">Услуги</a>
-  <a href="/#process" data-i18n="nav.process">Как работаем</a>
   <a href="/#portfolio" data-i18n="nav.portfolio">Портфолио</a>
   <a href="/price" data-i18n="nav.pricing">Прайс</a>
-      <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
+  <a href="/avtomatizatsiya" data-i18n="nav.auto">Автоматизация</a>
   <a href="/#about" data-i18n="nav.about">О нас</a>
   <a href="/#contact" data-i18n="nav.contact">Контакты</a>
   <div class="mm-soc">
@@ -1578,17 +1585,63 @@ html[data-theme="dark"] .auto{--gold:#D2A24C;--gold-lit:#EFC97E;--gold-soft:rgba
 
 <main id="main" tabindex="-1">
 <div class="auto">
-<section class="section" id="kak">
-  <div class="sec-deco" aria-hidden="true"><div class="deco3d d-right" style="--w:340px;--wm:180px;--op:.5;--par:70;--rot:-6deg;--dur:9s"><div class="deco3d-in"><img src="/brand/3d/robot-3d.webp" alt="" loading="lazy"></div></div></div>
+<section class="section lq-hero auto-hero" id="kak" data-liquid-hero>
+  <div class="lq-bg" aria-hidden="true">
+    <div class="hero-live"><canvas class="hero-canvas"></canvas></div>
+    <div class="hero-lines"></div>
+    <div class="hero-grain"></div>
+  </div>
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="left"><div class="sec-tag"><i></i><span data-i18n="a.kakTag">Как это работает</span></div><h1 class="big" data-i18n="a.kakH">Система, собранная под ваш бизнес</h1></div>
-      <p class="desc" data-i18n="a.kakDesc">Не «коробка», а рабочий процесс именно вашей компании. ИИ учится на реальных действиях сотрудников и постепенно берёт рутину на себя.</p>
+    <div class="sec-head lq-head reveal">
+      <div class="left"><div class="sec-tag"><i></i><span data-i18n="a.kakTag">Как это работает</span></div><h1 class="big" data-i18n="a.kakH">Система, собранная под ваш бизнес</h1>
+      <p class="desc" data-i18n="a.kakDesc">Не «коробка», а рабочий процесс именно вашей компании. ИИ учится на реальных действиях сотрудников и постепенно берёт рутину на себя.</p></div>
+      <svg class="hero-art" viewBox="0 0 520 440" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle class="ha-orbit" cx="260" cy="220" r="206" stroke-dasharray="2 7"/>
+        <path class="ha-tick" d="M8 22h14M15 15v14M498 418h14M505 411v14"/>
+        <g class="ha-g ha-1">
+          <rect class="ha-fill" x="18" y="58" width="112" height="60" rx="14"/>
+          <path d="M38 76h30a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-18l-8 7v-7h-4a6 6 0 0 1-6-6V82a6 6 0 0 1 6-6Z"/>
+          <rect x="86" y="80" width="30" height="5" rx="2.5" class="ha-dim"/><rect x="86" y="91" width="20" height="5" rx="2.5" class="ha-dim"/>
+          <rect class="ha-fill" x="18" y="190" width="112" height="60" rx="14"/>
+          <rect x="34" y="206" width="40" height="9" rx="4.5"/><rect x="34" y="222" width="40" height="9" rx="4.5" class="ha-dim"/>
+          <rect x="86" y="208" width="30" height="5" rx="2.5" class="ha-dim"/><rect x="86" y="219" width="22" height="5" rx="2.5" class="ha-dim"/>
+          <rect class="ha-fill" x="18" y="322" width="112" height="60" rx="14"/>
+          <path d="M38 340c0 12 8 20 20 20l4-6-6-5-3 3c-4-2-6-4-8-8l3-3-5-6Z"/>
+          <rect x="86" y="344" width="30" height="5" rx="2.5" class="ha-dim"/><rect x="86" y="355" width="18" height="5" rx="2.5" class="ha-dim"/>
+        </g>
+        <g class="ha-g ha-2">
+          <path class="ha-flow" d="M130 88c44 0 52 104 82 120"/>
+          <path class="ha-flow" d="M130 220h80"/>
+          <path class="ha-flow" d="M130 352c44 0 52-104 82-120"/>
+          <path class="ha-flow" d="M308 208c30-16 38-120 82-120"/>
+          <path class="ha-flow" d="M310 220h80"/>
+          <path class="ha-flow" d="M308 232c30 16 38 120 82 120"/>
+        </g>
+        <g class="ha-g ha-3">
+          <circle class="ha-fill" cx="260" cy="220" r="50"/>
+          <circle cx="260" cy="220" r="62" class="ha-dim" stroke-dasharray="1 5"/>
+          <rect x="238" y="198" width="44" height="44" rx="10"/>
+          <rect x="250" y="210" width="20" height="20" rx="4" class="ha-dim"/>
+          <path d="M248 192v6M260 192v6M272 192v6M248 242v6M260 242v6M272 242v6M232 208h6M232 220h6M232 232h6M282 208h6M282 220h6M282 232h6" class="ha-dim"/>
+          <rect class="ha-fill" x="390" y="58" width="112" height="60" rx="14"/>
+          <path d="M408 72h22l8 8v26h-30Z"/><path d="M430 72v8h8" class="ha-dim"/>
+          <rect x="450" y="80" width="38" height="5" rx="2.5" class="ha-dim"/><rect x="450" y="91" width="26" height="5" rx="2.5" class="ha-dim"/>
+          <rect class="ha-fill" x="390" y="190" width="112" height="60" rx="14"/>
+          <rect x="406" y="204" width="80" height="32" rx="5"/><path d="M406 215h80M406 225h80M432 204v32M458 204v32" class="ha-dim"/>
+          <rect class="ha-fill" x="390" y="322" width="112" height="60" rx="14"/>
+          <circle cx="420" cy="352" r="13"/><path d="M414 352l4 4 8-8" class="ha-dim"/>
+          <rect x="444" y="344" width="42" height="5" rx="2.5" class="ha-dim"/><rect x="444" y="355" width="28" height="5" rx="2.5" class="ha-dim"/>
+        </g>
+        <g class="ha-gold">
+          <circle class="ha-pulse" cx="304" cy="184" r="10"/>
+          <circle class="ha-dot" cx="304" cy="184" r="4"/>
+        </g>
+      </svg>
     </div>
-    <div class="sys3 reveal">
-      <div class="c"><div class="st"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div><h3 data-i18n="a.c1H">Сотрудники работают как раньше</h3><p data-i18n="a.c1P">Ничего не ломаем и не заставляем переучиваться. Команда продолжает вести заявки — а система наблюдает и учится.</p></div>
-      <div class="c"><div class="num">100%</div><h3 style="margin-top:14px" data-i18n="a.c2H">ИИ учится и берёт рутину на себя</h3><p data-i18n="a.c2P">Черновики КП, счетов и документов ИИ-агент готовит сам. Сотрудник только проверяет и подтверждает — человек всегда последний.</p></div>
-      <div class="c"><div class="st"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4Z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-i18n="a.c3H">Прототип на ваших данных</h3><p data-i18n="a.c3P">За 7 дней вы видите систему на своих реальных процессах и заявках — не в теории, а вживую. С фиксированной ценой внедрения.</p></div>
+<div class="sys3 reveal">
+      <div class="c lq-glass"><div class="st"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div><h3 data-i18n="a.c1H">Сотрудники работают как раньше</h3><p data-i18n="a.c1P">Ничего не ломаем и не заставляем переучиваться. Команда продолжает вести заявки — а система наблюдает и учится.</p></div>
+      <div class="c lq-glass"><div class="num">100%</div><h3 style="margin-top:14px" data-i18n="a.c2H">ИИ учится и берёт рутину на себя</h3><p data-i18n="a.c2P">Черновики КП, счетов и документов ИИ-агент готовит сам. Сотрудник только проверяет и подтверждает — человек всегда последний.</p></div>
+      <div class="c lq-glass"><div class="st"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4Z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-i18n="a.c3H">Прототип на ваших данных</h3><p data-i18n="a.c3P">За 7 дней вы видите систему на своих реальных процессах и заявках — не в теории, а вживую. С фиксированной ценой внедрения.</p></div>
     </div>
   </div>
 </section>

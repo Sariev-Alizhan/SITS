@@ -36,7 +36,7 @@
   '@media (max-width:420px){#sits-splash .t{letter-spacing:.24em;font-size:11px}}' +
   '@media (prefers-reduced-motion:reduce){#sits-splash *{animation-duration:.01s!important;animation-delay:0s!important}}' +
   /* входные анимации первого экрана ждут конца заставки и играют, когда она растворяется */
-  'html.sits-splashing .rise,html.sits-splashing .arm-l,html.sits-splashing .arm-r{animation-play-state:paused!important}';
+  'html.sits-splashing .rise{animation-play-state:paused!important}';
 
   var letters = '';
   for (var i = 0; i < TAG.length; i++) {
